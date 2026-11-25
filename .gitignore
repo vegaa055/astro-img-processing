@@ -1,0 +1,15 @@
+# Image data and results: too big for git, and can be downloaded or rebuilt
+/data/
+/MAST_*/
+/output/
+*.fits
+*.part
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Personal Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,7 @@
+astropy
+astroquery
+numpy
+scipy
+matplotlib
+reproject
+jupyterlab
