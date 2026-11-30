@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWST image desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="library" aria-label="Datasets">
+  <h1>JWST image desk</h1>
+  <button id="add" class="primary">Add data</button>
+  <ul id="datasets"></ul>
+  <section id="jobs" aria-label="Jobs" aria-live="polite"></section>
+</aside>
+
+<main>
+  <div id="viewer" tabindex="0" aria-label="Image. Scroll to zoom, drag to move. Plus, minus and arrow keys also work.">
+    <div id="stage"><img id="base" alt=""><img id="detail" alt=""></div>
+    <p id="viewer-note"></p>
+    <div id="zoom" hidden>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
+      <output id="zoom-level"></output>
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-fit">Fit</button>
+      <button id="zoom-full">Actual pixels</button>
+    </div>
+    <div id="rendering" hidden>Updating</div>
+  </div>
+  <section id="spectrum" aria-label="Filters by wavelength" hidden></section>
+</main>
+
+<aside id="panel" aria-label="Settings"></aside>
+
+<dialog id="add-dialog" aria-labelledby="add-title">
+  <header><h2 id="add-title">Add data</h2><button id="add-close" aria-label="Close">×</button></header>
+  <div class="add-grid">
+    <section>
+      <h3>Search the MAST archive</h3>
+      <form id="search-form">
+        <label>Target name or coordinates <input id="search-target" required maxlength="100" placeholder="NGC 3132" autocomplete="off"></label>
+        <label>Within <select id="search-radius"><option value="1">1 arcmin</option><option value="3" selected>3 arcmin</option><option value="10">10 arcmin</option></select></label>
+        <button class="primary">Search</button>
+      </form>
+      <p id="search-status" role="status"></p>
+      <div id="results"></div>
+    </section>
+    <section>
+      <h3>From this computer</h3>
+      <label>Dataset name <input id="upload-name" maxlength="60" placeholder="My target" autocomplete="off"></label>
+      <div id="drop">
+        <p>Drop i2d FITS files, a MAST folder, or a MAST zip here.</p>
+        <button id="pick-files">Choose files</button> <button id="pick-folder">Choose folder</button>
+      </div>
+      <ul id="uploads"></ul>
+      <input id="file-input" type="file" multiple accept=".fits,.zip" hidden>
+      <input id="folder-input" type="file" webkitdirectory hidden>
+    </section>
+  </div>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -5,3 +5,6 @@ scipy
 matplotlib
 reproject
 jupyterlab
+tornado
+requests
+pillow
